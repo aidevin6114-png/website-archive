@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Archive - Galactic Exploration</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="shooting-stars"></div>
+    
+    <header class="header">
+        <div class="header-content">
+            <h1 class="title">COSMIC ARCHIVE</h1>
+            <p class="subtitle">Exploring the Universe Through Real Galactic Images</p>
+        </div>
+        <nav class="nav">
+            <button class="nav-btn" data-section="home">Home</button>
+            <button class="nav-btn" data-section="gallery">Galaxy Gallery</button>
+            <button class="nav-btn" data-section="quotes">Cosmic Quotes</button>
+            <button class="nav-btn" data-section="about">About</button>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-background">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2023/07/black-eye-galaxy-web.jpg?w=1536" alt="Black Eye Galaxy" class="hero-image">
+                </div>
+                <div class="hero-overlay">
+                    <h2 class="hero-title">Welcome to the Cosmic Archive</h2>
+                    <p class="hero-text">Journey through the cosmos with real NASA images of distant galaxies. Experience the beauty of the universe as captured by the Hubble Space Telescope.</p>
+                    <button class="cta-button" onclick="navigateTo('gallery')">Explore Galaxies</button>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔭</div>
+                    <h3>Real Images</h3>
+                    <p>All images are real NASA photographs from Hubble and James Webb Space Telescopes</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💫</div>
+                    <h3>Daily Inspiration</h3>
+                    <p>Get inspired with daily quotes from famous scientists and thinkers</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌌</div>
+                    <h3>Interactive Gallery</h3>
+                    <p>Explore galaxies with an interactive, immersive experience</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <h2 class="section-title">Galactic Gallery</h2>
+            <p class="section-subtitle">Real images from NASA's space telescopes</p>
+            
+            <div class="gallery-controls">
+                <button class="control-btn" id="prevBtn">◀ Previous</button>
+                <span class="gallery-counter">1 / 4</span>
+                <button class="control-btn" id="nextBtn">Next ▶</button>
+            </div>
+            
+            <div class="gallery-container">
+                <div class="gallery-item active" data-index="0">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2023/07/black-eye-galaxy-web.jpg?w=1536" alt="Black Eye Galaxy (M64)" class="gallery-image">
+                    <div class="gallery-info">
+                        <h3>Black Eye Galaxy (M64)</h3>
+                        <p>Located 17 million light-years away, this spiral galaxy is known for its dark band of dust that sweeps across its bright nucleus. The gas in its outer regions rotates in the opposite direction from its inner regions.</p>
+                        <p class="credit">Image Credit: NASA and Hubble Heritage Team</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-index="1">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2024/01/m31-phatphast-mosaic-1.jpg?w=1536" alt="Andromeda Galaxy (M31)" class="gallery-image">
+                    <div class="gallery-info">
+                        <h3>Andromeda Galaxy (M31)</h3>
+                        <p>The nearest major galaxy to our Milky Way, located 2.5 million light-years away. This Hubble mosaic captures over 200 million stars in our galactic neighbor.</p>
+                        <p class="credit">Image Credit: NASA, ESA, Hubble Heritage Team</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-index="2">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2023/01/m101-hubble.jpg?w=1536" alt="Pinwheel Galaxy (M101)" class="gallery-image">
+                    <div class="gallery-info">
+                        <h3>Pinwheel Galaxy (M101)</h3>
+                        <p>A stunning face-on spiral galaxy about 22 million light-years away. Nearly twice as wide as our Milky Way, it showcases beautiful spiral arms where new stars form.</p>
+                        <p class="credit">Image Credit: NASA, ESA, Hubble Space Telescope</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-index="3">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2023/01/m51-whirlpool.jpg?w=1536" alt="Whirlpool Galaxy (M51)" class="gallery-image">
+                    <div class="gallery-info">
+                        <h3>Whirlpool Galaxy (M51)</h3>
+                        <p>Located 31 million light-years away, this classic spiral galaxy is interacting with a smaller companion galaxy, creating beautiful tidal tails and enhanced star formation.</p>
+                        <p class="credit">Image Credit: NASA, ESA, Hubble Heritage Team</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="gallery-thumbnails">
+                <div class="thumbnail active" data-index="0">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2023/07/black-eye-galaxy-web.jpg?w=1536" alt="Black Eye Galaxy">
+                </div>
+                <div class="thumbnail" data-index="1">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2024/01/m31-phatphast-mosaic-1.jpg?w=1536" alt="Andromeda Galaxy">
+                </div>
+                <div class="thumbnail" data-index="2">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2023/01/m101-hubble.jpg?w=1536" alt="Pinwheel Galaxy">
+                </div>
+                <div class="thumbnail" data-index="3">
+                    <img src="https://science.nasa.gov/wp-content/uploads/2023/01/m51-whirlpool.jpg?w=1536" alt="Whirlpool Galaxy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Quotes Section -->
+        <section id="quotes" class="section">
+            <h2 class="section-title">Cosmic Quotes</h2>
+            <p class="section-subtitle">Daily inspiration from the greatest minds</p>
+            
+            <div class="quote-container">
+                <div class="quote-display">
+                    <div class="quote-icon">"</div>
+                    <p class="quote-text" id="quoteText">The universe is under no obligation to make sense to you.</p>
+                    <p class="quote-author" id="quoteAuthor">— Neil deGrasse Tyson</p>
+                </div>
+                
+                <div class="quote-controls">
+                    <button class="quote-btn" id="newQuoteBtn">New Quote</button>
+                    <button class="quote-btn" id="shareQuoteBtn">Share Quote</button>
+                </div>
+            </div>
+            
+            <div class="quote-history">
+                <h3>Recent Quotes</h3>
+                <div class="quote-history-list" id="quoteHistory">
+                    <!-- Quotes will be added here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2 class="section-title">About Cosmic Archive</h2>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>Cosmic Archive is dedicated to bringing the wonders of the universe to everyone through real, stunning images captured by NASA's space telescopes. We believe that understanding our place in the cosmos inspires curiosity and wonder.</p>
+                    
+                    <h3>Image Sources</h3>
+                    <p>All galaxy images are courtesy of NASA, ESA, and the Hubble Heritage Team. These images are in the public domain and represent the cutting edge of astronomical photography.</p>
+                    
+                    <h3>Technology</h3>
+                    <p>Built with pure HTML, CSS, and JavaScript, this website demonstrates how modern web technologies can create immersive experiences without complex frameworks.</p>
+                </div>
+                
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Galaxies Featured</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Inspirational Quotes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Light Years Away</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Cosmic Archive. Images courtesy of NASA/ESA.</p>
+        <p>Built with passion for space exploration</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

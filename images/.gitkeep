@@ -1,0 +1,2 @@
+# This file ensures the images directory is tracked by git
+# Actual images are loaded from NASA URLs to keep the repository lightweight
