@@ -27,9 +27,9 @@ const quotes = [
 // State Management
 let currentSlide = 0;
 let currentQuoteIndex = 0;
-const slides = document.querySelectorAll('.gallery-slide');
-const dots = document.querySelectorAll('.dot');
-const totalSlides = slides.length;
+let slides = document.querySelectorAll('.gallery-slide');
+let dots = document.querySelectorAll('.dot');
+let totalSlides = slides.length;
 
 // Navigation
 function initNavigation() {
@@ -90,12 +90,37 @@ function initNavigation() {
 
 // Gallery Functionality
 function initGallery() {
+    console.log('Initializing gallery...');
+    
+    // Re-select elements
+    slides = document.querySelectorAll('.gallery-slide');
+    dots = document.querySelectorAll('.dot');
+    totalSlides = slides.length;
+    
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
+    const searchBtn = document.getElementById('searchBtn');
+    const searchInput = document.getElementById('galaxySearch');
+
+    console.log('Gallery elements:', { slides: totalSlides, dots: dots.length, prevBtn, nextBtn });
 
     if (prevBtn && nextBtn) {
         prevBtn.addEventListener('click', () => changeSlide(-1));
         nextBtn.addEventListener('click', () => changeSlide(1));
+    } else {
+        console.error('Gallery buttons not found');
+    }
+
+    // Search functionality
+    if (searchBtn && searchInput) {
+        searchBtn.addEventListener('click', () => performSearch(searchInput.value));
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch(searchInput.value);
+            }
+        });
+    } else {
+        console.error('Search elements not found');
     }
 
     // Dot navigation
@@ -112,21 +137,37 @@ function initGallery() {
         }
     });
 
-    // Auto-slide (optional)
-    // setInterval(() => changeSlide(1), 5000);
+    // Ensure first slide is active
+    if (slides.length > 0) {
+        slides[0].classList.add('active');
+        if (dots.length > 0) {
+            dots[0].classList.add('active');
+        }
+    }
+    
+    console.log('Gallery initialized successfully');
 }
 
 function changeSlide(direction) {
+    // Update total slides in case new ones were added
+    totalSlides = document.querySelectorAll('.gallery-slide').length;
     currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
     updateGallery();
 }
 
 function goToSlide(index) {
+    // Update total slides in case new ones were added
+    totalSlides = document.querySelectorAll('.gallery-slide').length;
     currentSlide = index;
     updateGallery();
 }
 
 function updateGallery() {
+    // Re-select elements to handle dynamic additions
+    slides = document.querySelectorAll('.gallery-slide');
+    dots = document.querySelectorAll('.dot');
+    totalSlides = slides.length;
+    
     // Update slides
     slides.forEach((slide, index) => {
         slide.classList.remove('active');
@@ -142,6 +183,120 @@ function updateGallery() {
             dot.classList.add('active');
         }
     });
+}
+
+// NASA API Search Functionality
+async function performSearch(query) {
+    const searchResults = document.getElementById('searchResults');
+    const resultsGrid = document.getElementById('resultsGrid');
+    
+    if (!query.trim()) {
+        alert('Please enter a search term');
+        return;
+    }
+    
+    // Show loading state
+    searchResults.style.display = 'block';
+    resultsGrid.innerHTML = '<div class="loading">Searching NASA database...</div>';
+    
+    try {
+        // Search NASA Image and Video Library API
+        const response = await fetch(`https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image`);
+        
+        if (!response.ok) {
+            throw new Error(`NASA API returned ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        console.log('NASA API response:', data);
+        
+        if (!data.collection || !data.collection.items || data.collection.items.length === 0) {
+            resultsGrid.innerHTML = '<div class="no-results">No results found. Try searching for "galaxy", "nebula", "star", or specific galaxy names like "Andromeda".</div>';
+            return;
+        }
+        
+        // Display results
+        resultsGrid.innerHTML = '';
+        
+        data.collection.items.slice(0, 8).forEach((item, index) => {
+            const resultItem = document.createElement('div');
+            resultItem.className = 'result-item';
+            
+            // Get the best image URL
+            let imageUrl = '';
+            if (item.links && item.links.length > 0) {
+                // Try to get a medium-sized image
+                const mediumLink = item.links.find(link => link.rel === 'preview');
+                imageUrl = mediumLink ? mediumLink.href : item.links[0].href;
+            }
+            
+            const title = item.data[0].title;
+            const description = item.data[0].description || 'No description available.';
+            
+            if (imageUrl) {
+                resultItem.innerHTML = `
+                    <img src="${imageUrl}" alt="${title}" loading="lazy">
+                    <div class="result-item-info">
+                        <h4>${title}</h4>
+                        <p>${description.substring(0, 100)}...</p>
+                    </div>
+                `;
+                
+                // Click to view in main gallery
+                resultItem.addEventListener('click', () => {
+                    addToGallery(imageUrl, title, description);
+                });
+                
+                resultsGrid.appendChild(resultItem);
+            }
+        });
+        
+        if (resultsGrid.children.length === 0) {
+            resultsGrid.innerHTML = '<div class="no-results">No image results found. Try a different search term.</div>';
+        }
+        
+        console.log(`Found ${data.collection.items.length} results for "${query}"`);
+        
+    } catch (error) {
+        console.error('Search error:', error);
+        resultsGrid.innerHTML = '<div class="no-results">Error searching NASA database. This might be due to CORS restrictions or API limitations. Try searching for terms like "galaxy", "nebula", or "andromeda".</div>';
+    }
+}
+
+function addToGallery(imageUrl, title, description) {
+    // Add search result to main gallery
+    const galleryMain = document.querySelector('.gallery-main');
+    const newSlide = document.createElement('div');
+    newSlide.className = 'gallery-slide';
+    newSlide.innerHTML = `
+        <img src="${imageUrl}" alt="${title}" class="gallery-image">
+        <div class="gallery-info">
+            <h3>${title}</h3>
+            <p>${description}</p>
+        </div>
+    `;
+    
+    galleryMain.appendChild(newSlide);
+    
+    // Update slide count and dots
+    const newTotalSlides = document.querySelectorAll('.gallery-slide').length;
+    const dotsContainer = document.querySelector('.gallery-dots');
+    
+    // Add new dot
+    const newDot = document.createElement('span');
+    newDot.className = 'dot';
+    newDot.dataset.slide = newTotalSlides - 1;
+    newDot.addEventListener('click', () => goToSlide(newTotalSlides - 1));
+    dotsContainer.appendChild(newDot);
+    
+    // Go to new slide
+    goToSlide(newTotalSlides - 1);
+    
+    // Hide search results
+    document.getElementById('searchResults').style.display = 'none';
+    
+    console.log('Added to gallery:', title);
 }
 
 // Quotes Functionality
@@ -258,6 +413,11 @@ function initSmoothScroll() {
 
 // Initialize everything when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
+    // Re-select elements after DOM is fully loaded
+    slides = document.querySelectorAll('.gallery-slide');
+    dots = document.querySelectorAll('.dot');
+    totalSlides = slides.length;
+    
     initNavigation();
     initGallery();
     initQuotes();
@@ -265,6 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     
     console.log('🚀 Cosmic Archive initialized successfully!');
+    console.log('Gallery slides:', totalSlides);
 });
 
 // Add transition styles for quote animation

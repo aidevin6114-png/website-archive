@@ -75,30 +75,36 @@
             <h2 class="section-title">Galactic Gallery</h2>
             <p class="section-subtitle">Real images from NASA's space telescopes</p>
             
+            <!-- Search Bar -->
+            <div class="search-container">
+                <input type="text" id="galaxySearch" class="search-input" placeholder="Search for galaxies (e.g., Andromeda, Whirlpool, Nebula)...">
+                <button class="search-btn" id="searchBtn">🔍 Search</button>
+            </div>
+            
             <div class="gallery-wrapper">
                 <div class="gallery-main">
-                    <div class="gallery-slide active">
+                    <div class="gallery-slide active" data-name="andromeda">
                         <img src="https://imgsrc.hubblesite.org/hu/db/images/hs-2006-01-a-large_web.jpg" alt="Andromeda Galaxy NASA" class="gallery-image">
                         <div class="gallery-info">
                             <h3>Andromeda Galaxy (M31)</h3>
                             <p>The nearest major galaxy to our Milky Way, located 2.5 million light-years away, as seen by Hubble.</p>
                         </div>
                     </div>
-                    <div class="gallery-slide">
+                    <div class="gallery-slide" data-name="whirlpool">
                         <img src="https://imgsrc.hubblesite.org/hu/db/images/hs-2005-01-a-large_web.jpg" alt="Whirlpool Galaxy NASA" class="gallery-image">
                         <div class="gallery-info">
                             <h3>Whirlpool Galaxy (M51)</h3>
                             <p>A classic spiral galaxy 31 million light-years away, interacting with a companion galaxy.</p>
                         </div>
                     </div>
-                    <div class="gallery-slide">
+                    <div class="gallery-slide" data-name="black eye">
                         <img src="https://imgsrc.hubblesite.org/hu/db/images/hs-2004-04-a-large_web.jpg" alt="Black Eye Galaxy NASA" class="gallery-image">
                         <div class="gallery-info">
                             <h3>Black Eye Galaxy (M64)</h3>
                             <p>Located 17 million light-years away, known for its dark band of dust across its bright nucleus.</p>
                         </div>
                     </div>
-                    <div class="gallery-slide">
+                    <div class="gallery-slide" data-name="cone nebula">
                         <img src="https://imgsrc.hubblesite.org/hu/db/images/hs-2002-03-a-large_web.jpg" alt="Cone Nebula NASA" class="gallery-image">
                         <div class="gallery-info">
                             <h3>Cone Nebula</h3>
@@ -116,6 +122,12 @@
                         <span class="dot" data-slide="3"></span>
                     </div>
                     <button class="gallery-btn gallery-next" id="nextBtn">❯</button>
+                </div>
+                
+                <!-- Search Results -->
+                <div class="search-results" id="searchResults" style="display: none;">
+                    <h3>Search Results</h3>
+                    <div class="results-grid" id="resultsGrid"></div>
                 </div>
             </div>
         </div>
