@@ -6,16 +6,17 @@
 }
 
 :root {
-    --primary-color: #00d4ff;
-    --secondary-color: #9b59b6;
-    --accent-color: #f39c12;
-    --dark-bg: #0a0a1a;
-    --darker-bg: #050510;
-    --text-color: #ecf0f1;
-    --text-muted: #bdc3c7;
-    --card-bg: rgba(20, 20, 40, 0.8);
-    --border-glow: 0 0 10px rgba(0, 212, 255, 0.5);
-    --text-glow: 0 0 10px rgba(0, 212, 255, 0.3);
+    --primary-color: #8b0000; /* Dark red like Death Note */
+    --secondary-color: #4a0080; /* Deep purple */
+    --accent-color: #c0c0c0; /* Silver */
+    --dark-bg: #0a0a0a; /* Nearly black */
+    --darker-bg: #050505; /* Pure black */
+    --text-color: #e8e8e8; /* Light gray */
+    --text-muted: #888888; /* Darker gray */
+    --card-bg: rgba(15, 15, 20, 0.9);
+    --border-glow: 0 0 15px rgba(139, 0, 0, 0.4);
+    --text-glow: 0 0 15px rgba(139, 0, 0, 0.3);
+    --gothic-shadow: 0 0 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(139, 0, 0, 0.2);
 }
 
 body {
@@ -25,6 +26,9 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    background-image: 
+        radial-gradient(ellipse at top, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(74, 0, 128, 0.1) 0%, transparent 50%);
 }
 
 /* Starfield Background */
@@ -36,12 +40,12 @@ body {
     height: 100%;
     pointer-events: none;
     background: 
-        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+        radial-gradient(2px 2px at 20px 30px, rgba(139, 0, 0, 0.6), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.3), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, rgba(139, 0, 0, 0.4), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, rgba(255, 255, 255, 0.2), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, rgba(74, 0, 128, 0.5), rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, rgba(139, 0, 0, 0.3), rgba(0,0,0,0));
     background-repeat: repeat;
     background-size: 200px 200px;
     animation: twinkle 5s ease-in-out infinite;
@@ -104,15 +108,16 @@ body {
 
 /* Header */
 .header {
-    background: linear-gradient(180deg, rgba(10, 10, 26, 0.95) 0%, rgba(10, 10, 26, 0.8) 100%);
+    background: linear-gradient(180deg, rgba(5, 5, 5, 0.98) 0%, rgba(10, 10, 15, 0.95) 100%);
     padding: 1.5rem 2rem;
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 100;
-    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
-    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(139, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(139, 0, 0, 0.1);
 }
 
 .header-content {
@@ -122,14 +127,33 @@ body {
 
 .title {
     font-size: 2.5rem;
-    font-weight: 700;
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    font-weight: 900;
+    font-family: 'Cinzel', serif;
+    background: linear-gradient(135deg, var(--primary-color), #1a0000);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    text-shadow: var(--gothic-shadow);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: gothicGlow 4s ease-in-out infinite alternate;
+    position: relative;
+}
+
+.title::before {
+    content: '✦';
+    position: absolute;
+    left: -30px;
+    color: var(--primary-color);
     text-shadow: var(--text-glow);
-    letter-spacing: 3px;
-    animation: glow 3s ease-in-out infinite alternate;
+}
+
+.title::after {
+    content: '✦';
+    position: absolute;
+    right: -30px;
+    color: var(--primary-color);
+    text-shadow: var(--text-glow);
 }
 
 @keyframes glow {
@@ -138,6 +162,15 @@ body {
     }
     to {
         text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 30px rgba(155, 89, 182, 0.6);
+    }
+}
+
+@keyframes gothicGlow {
+    from {
+        text-shadow: 0 0 10px rgba(139, 0, 0, 0.4), 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(139, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.9), 0 0 60px rgba(74, 0, 128, 0.4);
     }
 }
 
@@ -163,6 +196,8 @@ body {
     border-radius: 25px;
     cursor: pointer;
     font-size: 0.9rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
     transition: all 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -171,14 +206,14 @@ body {
 .nav-btn:hover {
     background: var(--primary-color);
     color: var(--dark-bg);
-    box-shadow: var(--border-glow);
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.6), 0 0 40px rgba(0, 0, 0, 0.4);
     transform: translateY(-2px);
 }
 
 .nav-btn.active {
     background: var(--primary-color);
     color: var(--dark-bg);
-    box-shadow: var(--border-glow);
+    box-shadow: 0 0 25px rgba(139, 0, 0, 0.8), 0 0 50px rgba(0, 0, 0, 0.5);
 }
 
 /* Main Content */
@@ -214,10 +249,15 @@ body {
     font-size: 2rem;
     text-align: center;
     margin-bottom: 0.5rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    text-shadow: var(--gothic-shadow);
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .section-subtitle {
@@ -280,8 +320,12 @@ body {
 .hero-title {
     font-size: 3rem;
     margin-bottom: 1rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
     color: var(--primary-color);
-    text-shadow: var(--text-glow);
+    text-shadow: var(--gothic-shadow);
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .hero-text {
@@ -292,22 +336,24 @@ body {
 }
 
 .cta-button {
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, var(--primary-color), #4a0000);
     border: none;
     color: var(--dark-bg);
     padding: 1rem 2rem;
     border-radius: 30px;
     font-size: 1.1rem;
     font-weight: 600;
+    font-family: 'Cinzel', serif;
     cursor: pointer;
     transition: all 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
 }
 
 .cta-button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+    box-shadow: 0 0 25px rgba(139, 0, 0, 0.7), 0 0 50px rgba(0, 0, 0, 0.5);
 }
 
 /* Features */
@@ -320,17 +366,18 @@ body {
 
 .feature-card {
     background: var(--card-bg);
-    border: 1px solid rgba(0, 212, 255, 0.3);
+    border: 1px solid rgba(139, 0, 0, 0.3);
     border-radius: 15px;
     padding: 2rem;
     text-align: center;
     transition: all 0.3s ease;
     backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(139, 0, 0, 0.05);
 }
 
 .feature-card:hover {
     transform: translateY(-5px);
-    box-shadow: var(--border-glow);
+    box-shadow: 0 0 25px rgba(139, 0, 0, 0.5), 0 0 50px rgba(0, 0, 0, 0.7);
     border-color: var(--primary-color);
 }
 
@@ -342,6 +389,10 @@ body {
 .feature-card h3 {
     color: var(--primary-color);
     margin-bottom: 0.5rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
 }
 
 .feature-card p {
@@ -365,13 +416,15 @@ body {
     padding: 0.5rem 1.5rem;
     border-radius: 25px;
     cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
     transition: all 0.3s ease;
 }
 
 .control-btn:hover {
     background: var(--primary-color);
     color: var(--dark-bg);
-    box-shadow: var(--border-glow);
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.6);
 }
 
 .gallery-counter {
@@ -386,8 +439,9 @@ body {
     margin: 0 auto 2rem;
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: var(--border-glow);
+    box-shadow: 0 0 25px rgba(139, 0, 0, 0.4), 0 0 50px rgba(0, 0, 0, 0.6);
     background: var(--card-bg);
+    border: 1px solid rgba(139, 0, 0, 0.3);
 }
 
 .gallery-item {
@@ -434,6 +488,10 @@ body {
 .gallery-info h3 {
     color: var(--primary-color);
     margin-bottom: 0.5rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
 }
 
 .gallery-info p {
@@ -485,11 +543,12 @@ body {
     max-width: 700px;
     margin: 0 auto 3rem;
     background: var(--card-bg);
-    border: 1px solid rgba(0, 212, 255, 0.3);
+    border: 1px solid rgba(139, 0, 0, 0.3);
     border-radius: 15px;
     padding: 2rem;
     text-align: center;
     backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(139, 0, 0, 0.05);
 }
 
 .quote-display {
@@ -515,6 +574,8 @@ body {
     color: var(--secondary-color);
     font-size: 1.1rem;
     font-weight: 600;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 1px;
 }
 
 .quote-controls {
@@ -587,6 +648,10 @@ body {
 .about-text h3 {
     color: var(--primary-color);
     margin: 1.5rem 0 0.5rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(139, 0, 0, 0.3);
 }
 
 .about-text p {
