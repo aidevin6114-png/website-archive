@@ -249,6 +249,8 @@ body {
     height: 100%;
     object-fit: cover;
     animation: zoomIn 20s ease-in-out infinite alternate;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+    min-height: 100%;
 }
 
 @keyframes zoomIn {
@@ -413,6 +415,16 @@ body {
     height: 400px;
     object-fit: cover;
     display: block;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 400px;
+}
+
+.gallery-image[alt]:after {
+    content: attr(alt);
+    display: block;
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
 }
 
 .gallery-info {

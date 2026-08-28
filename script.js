@@ -73,6 +73,8 @@ const galleryInfo = [
 
 // Navigation functionality
 function navigateTo(sectionId) {
+    console.log('Navigating to:', sectionId);
+    
     // Update navigation buttons
     document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('active');
@@ -89,6 +91,9 @@ function navigateTo(sectionId) {
     const targetSection = document.getElementById(sectionId);
     if (targetSection) {
         targetSection.classList.add('active');
+        console.log('Section activated:', sectionId);
+    } else {
+        console.error('Section not found:', sectionId);
     }
     
     // Scroll to top
@@ -123,9 +128,14 @@ function updateGallery(index) {
     
     // Update counter
     const counter = document.querySelector('.gallery-counter');
-    counter.textContent = `${index + 1} / ${totalGalleryItems}`;
+    if (counter) {
+        counter.textContent = `${index + 1} / ${totalGalleryItems}`;
+    }
     
     currentGalleryIndex = index;
+    
+    // Log for debugging
+    console.log(`Gallery updated to index ${index}: ${galleryInfo[index]?.name || 'Unknown'}`);
 }
 
 function nextGalleryItem() {
@@ -298,15 +308,27 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeQuote();
     checkDailyQuote();
     
-    // Add loading animation for images
+    // Add loading animation and error handling for images
     const images = document.querySelectorAll('img');
     images.forEach(img => {
         img.addEventListener('load', () => {
             img.style.opacity = '1';
         });
+        
+        img.addEventListener('error', () => {
+            console.log('Image failed to load:', img.src);
+            img.style.opacity = '0.5';
+            img.alt = 'Image loading failed - please check your internet connection';
+        });
+        
         img.style.opacity = '0';
         img.style.transition = 'opacity 0.5s ease-in-out';
     });
+    
+    // Debug: Log gallery setup
+    console.log('Gallery items:', galleryItems.length);
+    console.log('Thumbnails:', thumbnails.length);
+    console.log('Gallery initialized successfully');
 });
 
 // Add touch swipe support for mobile gallery
