@@ -63,6 +63,14 @@ const galleryItems = document.querySelectorAll('.gallery-item');
 const thumbnails = document.querySelectorAll('.thumbnail');
 const totalGalleryItems = galleryItems.length;
 
+// Gallery information (matches HTML order)
+const galleryInfo = [
+    { name: "Whirlpool Galaxy (M51)", index: 0 },
+    { name: "Andromeda Galaxy (M31)", index: 1 },
+    { name: "Pinwheel Galaxy (M101)", index: 2 },
+    { name: "Black Eye Galaxy (M64)", index: 3 }
+];
+
 // Navigation functionality
 function navigateTo(sectionId) {
     // Update navigation buttons
