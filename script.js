@@ -218,18 +218,26 @@ function initImageLoading() {
     images.forEach(img => {
         img.addEventListener('load', () => {
             img.style.opacity = '1';
+            console.log('Image loaded successfully:', img.src);
         });
         
         img.addEventListener('error', () => {
             console.log('Image failed to load:', img.src);
-            img.style.opacity = '0.5';
-            img.alt = 'Image loading failed';
+            // Try to reload with a fallback
+            img.style.opacity = '0.3';
+            img.alt = 'Image loading failed - check internet connection';
+            
+            // Add a visual indicator
+            img.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            img.style.minHeight = '200px';
         });
         
         // Initial state
         img.style.opacity = '0';
         img.style.transition = 'opacity 0.5s ease-in-out';
     });
+    
+    console.log('Images initialized:', images.length);
 }
 
 // Smooth Scroll for anchor links
