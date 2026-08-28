@@ -13,10 +13,10 @@ A sci-fi themed website featuring real NASA galaxy images and inspirational quot
 
 ## Galaxies Featured
 
-1. **Black Eye Galaxy (M64)** - A spiral galaxy 17 million light-years away known for its dark dust band
+1. **Whirlpool Galaxy (M51)** - A classic spiral galaxy 31 million light-years away interacting with a companion galaxy
 2. **Andromeda Galaxy (M31)** - Our nearest major galactic neighbor at 2.5 million light-years
 3. **Pinwheel Galaxy (M101)** - A stunning face-on spiral galaxy 22 million light-years away
-4. **Whirlpool Galaxy (M51)** - A classic spiral galaxy interacting with a companion galaxy
+4. **Black Eye Galaxy (M64)** - A spiral galaxy 17 million light-years away known for its dark dust band
 
 ## Technology
 
